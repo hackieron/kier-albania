@@ -20,6 +20,8 @@ Try the planet, project galleries, workflow stars and the star above the contact
 
 ## Motion and controls
 
+`space.js` draws the live sky behind the whole page: endless dust, stars at three depths and a globular cluster that starts as a faint smudge and fills the view by the end of the page. Scroll distance drives the fall. With reduced motion it is a single still frame. `comet.js` replaces the mouse pointer with a comet whose tail shifts through the palette. Touch screens, reduced motion, slow devices and the gallery dialog keep the system pointer.
+
 Work, Experience, Stack and Process share the native scroll controller in `sequence.js`. Each section has a sticky frame and an extra scroll distance in `motion.css`. The buttons jump to the same stops as scrolling. Reduced motion and short landscape viewports keep direct navigation without the extra scroll distance.
 
 - **Work** uses CSS 3D transforms for the hinge, phone body and preview deck. Drag, swipe, tap a side phone, pause the timer or open the full viewer. Manual changes stop the slideshow.

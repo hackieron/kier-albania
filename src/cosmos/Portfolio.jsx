@@ -283,9 +283,11 @@ function Contact() {
 
 export default function Portfolio() {
   return (<>
+    <canvas id="space" aria-hidden="true"/>
     <a className="skip" href="#work">Skip to work</a>
     <Header/>
     <main><Hero/><Work/><About/><Experience/><Stack/><Process/><Contact/></main>
     <canvas id="dust" aria-hidden="true"/>
+    <canvas id="comet" aria-hidden="true"/>
   </>);
 }

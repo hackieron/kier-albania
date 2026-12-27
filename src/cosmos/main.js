@@ -2,6 +2,8 @@ import { gallery } from "./gallery.js";
 import { flight, transitions } from "./flight.js";
 import { sequence } from "./sequence.js";
 import { gsap } from "gsap";
+import { comet } from "./comet.js";
+import { mountSpace } from "./space.js";
 import { soundscape, stardust } from "./effects.js";
 
 const $ = (selector,root=document) => root.querySelector(selector);
@@ -30,6 +32,7 @@ motionButton.onclick=()=>setMotion(!motion.paused);
 
 const chord=soundscape($("#sound"));
 const burst=stardust($("#dust"),motion);
+comet($("#comet"),motion);
 function explode(target) {
   if (!motion.paused) {
     target.animate([{scale:1},{scale:1.7,offset:.14},{scale:1}],{duration:1500,easing:"ease-out"});
@@ -182,13 +185,20 @@ const voyage=$("#experience");
 const stations=all(".route-map button",voyage);
 const stills=all(".voyage img",voyage);
 const legs=all(".transit p",voyage);
-let steer, heading=0;
+let steer, heading=0, submerged=false;
+// The tunnel walls hide the sky, so don't draw both.
+mountSpace($("#space"),motion,()=>{
+  if (!submerged) return false;
+  const {top,bottom}=voyage.getBoundingClientRect();
+  return top<=0 && bottom>=innerHeight;
+});
 function dock(i) {
   voyage.style.setProperty("--accent",stations[i].dataset.color);
   stills.forEach((image,j)=>image.hidden=j!==i);
 }
 // The flight fades the job out on departure and brings the next one in on arrival.
 function cruise(position,inside) {
+  submerged=inside>.99;
   const stop=Math.round(Math.max(0,Math.min(1,position)));
   const away=Math.abs(position-stop);
   voyage.style.setProperty("--clear",Math.max(0,Math.min(1,(.16-away)/.08)).toFixed(3));
