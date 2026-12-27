@@ -49,7 +49,7 @@ export function soundscape(button) {
 export function stardust(canvas,motion) {
   const ctx=canvas.getContext("2d");
   const particles=[];
-  let frame=0, last=0;
+  let frame=0;
   const colors=["#ffecff","#cba2ff","#87caff","#ffe2c0"];
   function size() {
     const ratio = Math.min(1.5,devicePixelRatio);
@@ -67,7 +67,7 @@ export function stardust(canvas,motion) {
       const age=Math.max(0,(t-p.start)/p.life);
       if (age>=1 || motion.paused) { particles.splice(i,1);continue; }
       const d=p.speed*(1-(1-age)**4);
-      const x=p.x+d*p.dx, y=p.y+d*p.dy+age*age*p.gravity;
+      const x=p.x+d*p.dx, y=p.y+d*p.dy;
       ctx.globalAlpha=(1-age)**2;
       ctx.fillStyle=p.color;
       const r=p.r*(1-age*.6);
@@ -76,7 +76,7 @@ export function stardust(canvas,motion) {
         ctx.fillRect(x-3*r,y-.45,6*r,.9);
         ctx.fillRect(x-.45,y-3*r,.9,6*r);
       }
-      if (p.gravity===0 && age<.45) {
+      if (age<.45) {
         ctx.globalAlpha*=.32*(1-age*2);
         ctx.strokeStyle=p.color;
         ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-d*.14*p.dx,y-d*.14*p.dy);ctx.stroke();
@@ -84,30 +84,23 @@ export function stardust(canvas,motion) {
     }
     frame=particles.length ? requestAnimationFrame(animate):0;
   }
-  function burst(x,y,big=true) {
+  function burst(x,y) {
     if (motion.paused || particles.length>1100) return;
-    if (big) {
-      const wave = document.createElement("div");
-      wave.className="shockwave";
-      wave.style.left=x+"px";
-      wave.style.top=y+"px";
-      document.body.append(wave);
-      const expansion=wave.animate([{scale:.08,opacity:0},{scale:.24,opacity:.9,offset:.1},{scale:1.5,opacity:0}],
-        {duration:1400,easing:"cubic-bezier(.13,.55,.2,1)"});
-      expansion.onfinish=()=>wave.remove();
-    }
-    for (let i=0;i<(big ? 440:4);i++) {
+    const wave = document.createElement("div");
+    wave.className="shockwave";
+    wave.style.left=x+"px";
+    wave.style.top=y+"px";
+    document.body.append(wave);
+    const expansion=wave.animate([{scale:.08,opacity:0},{scale:.24,opacity:.9,offset:.1},{scale:1.5,opacity:0}],
+      {duration:1400,easing:"cubic-bezier(.13,.55,.2,1)"});
+    expansion.onfinish=()=>wave.remove();
+    for (let i=0;i<440;i++) {
       const a=Math.random()*Math.PI*2;
-      particles.push({x,y,dx:Math.cos(a),dy:Math.sin(a),speed:big ? Math.pow(Math.random(),2)*innerWidth*.56:Math.random()*24,
-        life:(big?1600:370)*(1+Math.random()),gravity:big?0:44,r:Math.random()*1.55+.4,
+      particles.push({x,y,dx:Math.cos(a),dy:Math.sin(a),speed:Math.pow(Math.random(),2)*innerWidth*.56,
+        life:1600*(1+Math.random()),r:Math.random()*1.55+.4,
         color:colors[i%4],start:performance.now()});
     }
     if (!frame) frame=requestAnimationFrame(animate);
   }
-  window.addEventListener("pointermove",e=>{
-    if(e.pointerType!=="mouse" || e.timeStamp-last<22 || e.target.closest("dialog")) return;
-    last=e.timeStamp;
-    burst(e.clientX,e.clientY,false);
-  });
   return burst;
 }
