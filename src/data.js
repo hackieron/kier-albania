@@ -12,52 +12,6 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/krnalbania/",
 };
 
-// Skill groups for the "Technologies" panel. `icon` is a key in
-// src/components/Icons.jsx.
-export const skillGroups = [
-  {
-    id: "frontend",
-    title: "Frontend",
-    items: [
-      { name: "React", icon: "react" },
-      { name: "TypeScript", icon: "typescript" },
-      { name: "JavaScript", icon: "javascript" },
-    ],
-  },
-  {
-    id: "mobile",
-    title: "Mobile",
-    items: [
-      { name: "React Native", icon: "react" },
-      { name: "Expo", icon: "expo" },
-      { name: "TanStack Query", icon: "reactquery" },
-      { name: "MapLibre", icon: "maplibre" },
-    ],
-  },
-  {
-    id: "backend",
-    title: "Backend",
-    items: [
-      { name: "PHP", icon: "php" },
-      { name: "Laravel", icon: "laravel" },
-      { name: "MySQL", icon: "mysql" },
-      { name: "PostgreSQL", icon: "postgresql" },
-      { name: "Redis", icon: "redis" },
-    ],
-  },
-  {
-    id: "tools",
-    title: "Tools",
-    items: [
-      { name: "Git", icon: "git" },
-      { name: "Docker", icon: "docker" },
-      { name: "VS Code", icon: "code" },
-      { name: "Postman", icon: "postman" },
-      { name: "Claude Code", icon: "claude" },
-    ],
-  },
-];
-
 // How I work: the development process, every step of it done alongside
 // Claude Code agents. Each step is one of my assistants, a robot shown like
 // a product in the Workflow spotlight (src/components/Workflow.jsx): a
@@ -184,12 +138,15 @@ export const stats = [
 
 // Work history, newest first. `short` is the company's short name: the
 // Work panel uses it as the branch name in its git log ("ncmh") and as the
-// big lettering on the staff ID badge.
+// big lettering on the staff ID badge. `accent` lights the job's space station
+// and its side of the wormhole. scripts/make-wormhole.py builds one station per
+// job, so a new entry needs a station, a flight leg and a still.
 export const experience = [
   {
     role: "Mid-level web developer",
     company: "National Center for Mental Health",
     short: "NCMH",
+    accent: "#d9b0ff",
     dates: "Aug 2024 – present",
     points: [
       "Developed and maintained a full-stack HRIS using Laravel.",
@@ -205,6 +162,7 @@ export const experience = [
     role: "Backend web developer",
     company: "Pixel8 Web Solutions & Consultancy",
     short: "Pixel8",
+    accent: "#7fc4ff",
     dates: "Mar 2024 – Jun 2024",
     points: [
       "Developed and maintained RESTful backend APIs in PHP for web application features and business processes.",

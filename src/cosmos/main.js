@@ -151,19 +151,68 @@ const move=sequence($("#process"),stars,motion,(panel,i,direction)=>{
 });
 all("[data-move]").forEach(b=>b.onclick=()=>move(Number(b.dataset.move)));
 
-const nearby=new IntersectionObserver(entries=>{
-  if (!entries.some(entry=>entry.isIntersecting) || motion.paused) return;
-  nearby.disconnect();
-  import("./crew.js")
-    .then(({mountCrew})=>{
-      robot=mountCrew($(".agent canvas"),stars.map(b=>b.dataset),motion);
-      robot?.choose(stars.findIndex(b=>b.getAttribute("aria-pressed")==="true"));
-    })
-    .catch(()=>$(".agent canvas").classList.remove("ready"));
-},{rootMargin:"75% 0px"});
-nearby.observe(chart);
-motion.addEventListener("change",()=>{
-  if (!motion.paused && !robot) nearby.observe(chart);
+// Fetch a 3D scene once its section is close, and only while motion is on.
+function whenNear(target,mount) {
+  let started=false;
+  const nearby=new IntersectionObserver(entries=>{
+    if (!entries.some(entry=>entry.isIntersecting) || motion.paused || started) return;
+    started=true;
+    nearby.disconnect();
+    mount().catch(()=>$("canvas",target).classList.remove("ready"));
+  },{rootMargin:"75% 0px"});
+  nearby.observe(target);
+  motion.addEventListener("change",()=>{
+    if (motion.paused || started) return;
+    // Observe again to get a fresh entry when motion is switched on in place.
+    nearby.unobserve(target);
+    nearby.observe(target);
+  });
+}
+whenNear(chart,async()=>{
+  const {mountCrew}=await import("./crew.js");
+  robot=mountCrew($(".agent canvas"),stars.map(b=>b.dataset),motion);
+  robot?.choose(stars.findIndex(b=>b.getAttribute("aria-pressed")==="true"));
+});
+whenNear($(".figure"),async()=>{
+  const {mountPortrait}=await import("./portrait.js");
+  await mountPortrait($(".figure canvas"),motion);
+});
+
+const voyage=$("#experience");
+const stations=all(".route-map button",voyage);
+const stills=all(".voyage img",voyage);
+const legs=all(".transit p",voyage);
+let steer, heading=0;
+function dock(i) {
+  voyage.style.setProperty("--accent",stations[i].dataset.color);
+  stills.forEach((image,j)=>image.hidden=j!==i);
+}
+// The flight fades the job out on departure and brings the next one in on arrival.
+function cruise(position,inside) {
+  const stop=Math.round(Math.max(0,Math.min(1,position)));
+  const away=Math.abs(position-stop);
+  voyage.style.setProperty("--clear",Math.max(0,Math.min(1,(.16-away)/.08)).toFixed(3));
+  voyage.style.setProperty("--inside",inside.toFixed(3));
+  voyage.style.setProperty("--progress",Math.max(0,Math.min(1,position)).toFixed(4));
+  legs.forEach((leg,i)=>leg.classList.toggle("next",i===heading));
+}
+let destination=0;
+dock(0);
+sequence(voyage,stations,motion,(panel,i)=>{
+  dock(i);
+  if (steer && !motion.paused) return;
+  voyage.style.setProperty("--progress",i);
+  reveal(all("& > *",panel));
+},(panel,i,offset,approach,exit)=>{
+  const next=approach || exit ? i+(exit-approach)*.17 : i+offset;
+  if (Math.abs(next-destination)>.0005) heading=next>destination ? 1 : 0;
+  destination=next;
+  steer?.(next);
+});
+whenNear(voyage,async()=>{
+  const {mountWormhole}=await import("./wormhole.js");
+  steer=await mountWormhole($("canvas",voyage),motion,stations.map(b=>b.dataset.color),cruise);
+  steer?.(destination);
 });
 
 flight(motion);

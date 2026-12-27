@@ -33,7 +33,7 @@ main {overflow:clip}
 [hidden] {display:none!important}
 a,button {text-decoration:none;color:inherit;touch-action:manipulation}
 button {font:inherit;border:0;background:none;cursor:pointer;padding:0}
-a,button,summary {transition:color .22s,background-color .22s,transform .32s var(--ease)}
+a,button {transition:color .22s,background-color .22s,transform .32s var(--ease)}
 a:active,button:active {transform:scale(.97)}
 :focus-visible {outline:2px solid #e9cfff;outline-offset:4px}
 ::selection {background:#dbbdff;color:#090412}
@@ -54,7 +54,7 @@ svg {flex:none}
 .round {height:46px;width:46px;border-radius:50%;flex-shrink:0}
 .round:hover {background:#ffffff1c;color:var(--lilac)}
 .link {position:relative}
-.link:hover,nav a:hover,#sound:hover,summary:hover {color:var(--lilac)}
+.link:hover,nav a:hover,#sound:hover {color:var(--lilac)}
 .link:after {content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .35s}
 .link:hover:after {transform:scaleX(1)}
 .link svg,.pill svg {width:1.14em;height:1.14em;transition:transform .35s var(--ease)}
@@ -181,28 +181,9 @@ dialog::backdrop {background:#02040bf5}
 .viewer .controls {margin:1em 0}
 .details {max-width:720px;margin:2em auto 0;color:var(--soft);font-size:clamp(17px,1.4vw,23px);text-align:left;line-height:1.55}
 .details p {margin:1em 0}
-.details li,.history li {margin-block:.45em}
+.details li {margin-block:.45em}
 .details .link {color:white}
-#about:before {opacity:.15;transform:scaleX(-1);mask-image:radial-gradient(ellipse at 0% 50%,black,transparent 65%)}
-.bio,.process-body {display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;padding:7svh 0}
-.bio>p {font-size:clamp(22px,2.2vw,46px);letter-spacing:-.038em;line-height:1.28;text-wrap:pretty}
-dl {display:flex;gap:2vw;justify-content:space-between}
-dt {font:italic 500 clamp(54px,5vw,96px)/1.16 Bodoni,serif;color:var(--lilac);letter-spacing:-.05em}
-dd {max-width:11em;color:var(--soft);margin-top:.6em;font-size:clamp(14px,1.15vw,20px)}
-.history {display:grid;grid-template-columns:32% 1fr;row-gap:4.5svh}
-.history h3 {font-size:clamp(30px,2.9vw,56px);letter-spacing:-.055em;padding-top:20px}
-.history details {border-top:1px solid var(--line)}
-.history details:last-child {border-bottom:1px solid var(--line)}
-summary {display:flex;align-items:center;gap:1em;cursor:pointer;list-style:none;font-size:clamp(18px,1.5vw,30px);
-  letter-spacing:-.028em;padding:.72em 0;min-height:53px}
-summary::-webkit-details-marker {display:none}
-summary small,summary span+span {display:block;font-size:max(14px,.72em);color:var(--soft);letter-spacing:0}
-summary span+span {margin-left:auto}
-summary:after {content:"+";color:var(--lilac);font-size:1.2em;line-height:1;margin-left:auto;transition:rotate .28s}
-summary:has(span):after {margin-left:.6em}
-details[open] summary:after {rotate:45deg}
-.history ul,.history details p {max-width:48em;padding:0 1.3em 1.6em;color:var(--soft);line-height:1.55}
-.history details p {padding-left:0;color:var(--lilac)}
+.process-body {display:grid;align-items:center}
 #process>.wrap:before {opacity:.65;mask-image:radial-gradient(ellipse at 72% 55%,black,transparent 52%)}
 .process-body {grid-template-columns:40% 1fr;flex:1;gap:9%;padding:3svh 0}
 .process-body .lede {font-size:clamp(18px,1.65vw,32px)}
@@ -246,7 +227,6 @@ footer a:last-child {margin-left:auto}
   nav {gap:3vw;left:47%}
   .project {grid-template-columns:43% 55%;gap:2%}
   .project-list {justify-content:space-between}
-  .bio {gap:4vw}
   .process-body {gap:5%;grid-template-columns:45% 50%}
 }
 @media (min-width:761px) and (max-aspect-ratio:1/1) {
@@ -258,9 +238,6 @@ footer a:last-child {margin-left:auto}
   .asterism {top:84%;width:16%}
   .chapter>.wrap {min-height:auto;padding-block:10svh 6svh}
   .project {padding-block:7svh}
-  .history {grid-template-columns:26% 1fr}
-  .bio {grid-template-columns:1fr}
-  dl {justify-content:flex-start;gap:6vw}
   .process-body {padding-block:6svh}
 }
 @media (max-width:760px) {
@@ -314,16 +291,6 @@ footer a:last-child {margin-left:auto}
   .tags li {padding:.3em .7em}
   .story .label {font-size:11px}
   .showcase {gap:22px}
-  .bio,.process-body {grid-template-columns:1fr;gap:38px;padding:34px 0}
-  .bio>p {font-size:21px}
-  dt {font-size:44px}
-  dd {font-size:13px}
-  dl {gap:22px}
-  .history {grid-template-columns:1fr;gap:18px}
-  summary:has(span) {display:grid;grid-template-columns:1fr auto;gap:6px}
-  summary span+span {grid-row:2;margin:0;font-size:13px}
-  summary:has(span):after {grid-column:2;grid-row:1/3}
-  .history details p,.history ul {font-size:15px}
   .process-body>div:first-child {display:contents}
   .process-body {gap:20px}
   .process-body .lede {font-size:17px}
