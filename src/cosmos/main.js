@@ -27,6 +27,9 @@ motionButton.onclick=()=>setMotion(!motion.paused);
 const chord=soundscape($("#sound"));
 const burst=stardust($("#dust"),motion);
 function explode(target) {
+  if (!motion.paused) {
+    target.animate([{scale:1},{scale:1.7,offset:.14},{scale:1}],{duration:1500,easing:"ease-out"});
+  }
   const box=target.getBoundingClientRect();
   burst(box.left+box.width/2,box.top+box.height/2);
   chord();

@@ -98,7 +98,7 @@ function particles(time) {
 }
 
 export async function mountOrbit(canvas, motion) {
-  const gl = canvas.getContext("webgl2", { alpha:true, antialias:true });
+  const gl = canvas.getContext("webgl2", { alpha:true, antialias:false });
   if (!gl) return;
   const renderer = new WebGLRenderer({ canvas, context: gl, alpha:true });
   const [{scene:model}, texture] = await Promise.all([
@@ -130,10 +130,22 @@ export async function mountOrbit(canvas, motion) {
     targetX = e.clientX/innerWidth-.5;
     targetY = e.clientY/innerHeight-.5;
   });
-  let visible=false, frame, last;
+  let visible=false, frame, last, slowFrames=0;
+  let resolution=1;
+  function resize() {
+    const width = Math.min(1680,canvas.clientWidth * Math.min(devicePixelRatio,1.6)) * resolution;
+    renderer.setSize(width,width*3/4.4,false);
+  }
   function draw(now) {
     frame = null;
     const dt = last ? Math.min((now-last)/1000,.08) : 0;
+    if (dt > .055) slowFrames++;
+    else slowFrames = Math.max(0,slowFrames-1);
+    if (slowFrames >= 5 && resolution > .6) {
+      resolution *= .75;
+      resize();
+      slowFrames = 0;
+    }
     last = now;
     time.value += dt;
     const t = time.value;
@@ -153,8 +165,7 @@ export async function mountOrbit(canvas, motion) {
     draw(performance.now());
   }
   new ResizeObserver(()=>{
-    const w = Math.min(1820,canvas.clientWidth * Math.min(devicePixelRatio,1.65));
-    renderer.setSize(w,w*3/4.4,false);
+    resize();
     refresh();
     canvas.classList.add("loaded");
   }).observe(canvas);

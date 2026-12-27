@@ -138,7 +138,7 @@ time {font-variant-numeric:tabular-nums}
 .globe:has(canvas:not(.loaded)) {background:url(./art/still.webp) center/100% no-repeat}
 .chapter {position:relative;isolation:isolate;scroll-margin-top:calc(-1 * var(--bar))}
 .chapter>.wrap {min-height:100svh;padding-block:calc(var(--bar) + 3svh) 4svh;display:flex;flex-direction:column}
-.chapter:before {content:"";position:absolute;z-index:-2;inset:0;background:url(./art/nebula.webp) center/cover;
+.chapter:before {pointer-events:none;content:"";position:absolute;z-index:-2;inset:0;background:url(./art/nebula.webp) center/cover;
   opacity:.36;mask-image:linear-gradient(0deg,transparent,black 22%,black 73%,transparent)}
 h2 {font-size:clamp(60px,6.25vw,128px);padding-bottom:.45em;border-bottom:1px solid var(--line)}
 h2 em {margin-left:.02em}
@@ -385,3 +385,24 @@ footer a:last-child {margin-left:auto}
   .system {margin-top:3svh;width:28svh}
   .baseline {margin-block:2svh .5svh}
 }
+
+/* Brief meteor trails leave the reading column clear between passes. */
+.sky:before,#contact:after {
+  content:"";pointer-events:none;position:absolute;left:86%;top:10%;width:clamp(60px,11vw,180px);
+  height:2px;rotate:-25deg;background:linear-gradient(90deg,white, #b7cfff77 17%,transparent);
+  filter:drop-shadow(0 0 5px #c1baff);opacity:0;animation:meteor 11s 2.7s linear infinite
+}
+#contact:after {top:18%;left:69%;animation-delay:5s}
+@keyframes meteor {
+  0% {transform:translateX(65%) scaleX(.2);opacity:0}
+  2% {opacity:.94}
+  6% {opacity:.62}
+  9%,100% {transform:translateX(-380%) scaleX(1.15);opacity:0}
+}
+.asterism path[fill] {animation:glint 4.8s ease-in-out infinite alternate}
+.asterism path:nth-child(odd) {animation-delay:-3s}
+@keyframes glint {from {opacity:.52} to {opacity:1}}
+.shockwave {pointer-events:none;position:fixed;z-index:11;translate:-50% -50%;width:78vmin;aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(closest-side,#fff8dc88,transparent 42%,transparent 91%,#ab8bff40 99%,white);
+  box-shadow:0 0 32px #ffd3ff80,inset 0 0 12px #e7cbff80}
+.paused .shockwave {display:none}

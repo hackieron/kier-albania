@@ -86,6 +86,16 @@ export function stardust(canvas,motion) {
   }
   function burst(x,y,big=true) {
     if (motion.paused || particles.length>1100) return;
+    if (big) {
+      const wave = document.createElement("div");
+      wave.className="shockwave";
+      wave.style.left=x+"px";
+      wave.style.top=y+"px";
+      document.body.append(wave);
+      const expansion=wave.animate([{scale:.08,opacity:0},{scale:.24,opacity:.9,offset:.1},{scale:1.5,opacity:0}],
+        {duration:1400,easing:"cubic-bezier(.13,.55,.2,1)"});
+      expansion.onfinish=()=>wave.remove();
+    }
     for (let i=0;i<(big ? 440:4);i++) {
       const a=Math.random()*Math.PI*2;
       particles.push({x,y,dx:Math.cos(a),dy:Math.sin(a),speed:big ? Math.pow(Math.random(),2)*innerWidth*.56:Math.random()*24,

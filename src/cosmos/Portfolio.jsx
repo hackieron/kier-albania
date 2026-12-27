@@ -27,7 +27,7 @@ function External({ href, children }) {
 function Header() {
   return <header><div className="wrap bar">
     <a className="brand" href="#home" aria-label="Kier Russel Albania home">
-      <img src="/src/cosmos/art/orbit.svg" width="54" height="44" alt=""/>KRA
+      <img loading="lazy" src="/src/cosmos/art/orbit.svg" width="54" height="44" alt=""/>KRA
     </a>
     <nav id="navigation" aria-label="Main">
       {links.map(link => <a key={link} href={"#" + link.toLowerCase()}>{link}</a>)}

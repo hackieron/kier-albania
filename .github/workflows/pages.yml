@@ -37,3 +37,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the published page and its versioned assets
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --silent --show-error --retry 4 --retry-all-errors "$SITE" > page.html
+          grep -Fq "Kier Russel Albania" page.html
+          grep -Fq 'id="hris"' page.html
+          assets=$(grep -oE 'assets/(index-[A-Za-z0-9_-]+\.(css|js)|01-home-[A-Za-z0-9_-]+\.png)' page.html | sort -u)
+          test "$(echo "$assets" | wc -l)" -eq 3
+          for asset in $assets; do
+            curl --fail --silent --show-error --retry 3 --retry-all-errors -o /dev/null "${SITE%/}/$asset"
+          done
