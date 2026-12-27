@@ -1,8 +1,9 @@
-import { profile, stats, experience, workflow, skillGroups, stackLayers } from "../data.js";
+import Stack from "./Stack.jsx";
+import { profile, stats, experience, workflow, skillGroups } from "../data.js";
 import { work } from "./projects.js";
 
 const number = n => String(n).padStart(2, "0");
-const links = ["Home", "Work", "About", "Process"];
+const links = ["Home", "Work", "About", "Stack", "Process"];
 const paths = {
   arrow: "M4 12H20M13 5L20 12L13 19",
   expand: "M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15",
@@ -78,8 +79,16 @@ function Hero() {
 function Controls({ count, expand = false }) {
   return <div className="controls">
     <button className="round" data-step="-1" aria-label="Previous screenshot"><Icon turn={180}/></button>
-    <output>01 / {number(count)}</output>
+    <output aria-live={expand?"off":"polite"}>01 / {number(count)}</output>
     <button className="round" data-step="1" aria-label="Next screenshot"><Icon/></button>
+    {expand && <button className="round playback" aria-label="Pause slideshow">
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="34" height="34">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" opacity=".25" fill="none"/>
+        <circle className="timer" cx="16" cy="16" r="14" pathLength="1" fill="none" transform="rotate(-90 16 16)"/>
+        <path className="pause" d="M13 11v10m6-10v10" stroke="currentColor" strokeWidth="2.5"/>
+        <path className="play" d="M13 10l9 6-9 6Z" fill="currentColor"/>
+      </svg>
+    </button>}
     {expand && <button className="round enlarge" aria-label="Expand screenshot"><Icon name="expand"/></button>}
   </div>;
 }
@@ -98,12 +107,27 @@ function Project({ project, index }) {
       </div>
     </div>
     <div className="showcase">
-      <button className="device" aria-label={`Open ${title} screenshot gallery`}>
-        <span className="screen">
-          {shots.map(({src,alt}, i) => <img loading="lazy" src={src} key={src} alt={alt} hidden={i !== 0}/>)}
-        </span>
-        <span className="keyboard"/>
-      </button>
+      <div className="stage">
+        <div className="device-orbit" aria-hidden="true"><i/><i/></div>
+        {[-1,1].map(d=><button key={d} className="wing" data-step={d} aria-label={d===1?"Preview next screen":"Preview previous screen"}><img alt=""/></button>)}
+        <button className={id === "hris" ? "device" : "device mobile"} aria-label={`Open ${title} screenshot gallery`}>
+          <span className="chassis">
+            <span className="lid">
+              <span className="case-back" aria-hidden="true">
+                <span className="lenses"><i/><i/><i/></span>
+                <img src="/src/cosmos/art/orbit.svg" alt="" loading="lazy"/>
+              </span>
+              <span className="rail left"/><span className="rail right"/>
+              <span className="screen">
+                <span className="display">
+                  {shots.map(({src,alt}, i) => <img loading="lazy" src={src} key={src} alt={alt} hidden={i !== 0}/>)}
+                </span>
+              </span>
+            </span>
+            <span className="keyboard" hidden={id!=="hris"}/>
+          </span>
+        </button>
+      </div>
       <Controls count={shots.length} expand/>
     </div>
     <dialog aria-label={title + " gallery"}>
@@ -124,7 +148,7 @@ function Project({ project, index }) {
 }
 
 function Work() {
-  return <section id="work" className="chapter"><div className="wrap">
+  return <section id="work" className="chapter sequence"><div className="wrap">
     <h2>Selected <em>work<Star/></em></h2>
     <div className="project-list" role="group" aria-label="Choose project">
       {work.map(({id,title}, i) =>
@@ -153,26 +177,29 @@ function About() {
         <summary>{group.title}</summary>
         <p>{group.items.map(t=>t.name).join(" · ")}</p>
       </details>)}
-        <details name="tools"><summary>How the stack fits together</summary>
-          {stackLayers.map(layer=><p key={layer.word}><strong>{layer.word}</strong> — {layer.detail}.<br/>{layer.tools.map(t=>t.name).join(" · ")}</p>)}
-        </details>
+        <a href="#stack" className="link stack-link">Explore my stack <Icon turn={90}/></a>
       </div>
     </div>
   </div></section>;
 }
 
 function Process() {
-  const coords = [[8,61],[21,30],[47,14],[68,44],[93,32],[81,80]];
-  return <section id="process" className="chapter"><div className="wrap">
+  // The first station is at ten o'clock. One sixth of a revolution per step.
+  const stations = workflow.steps.map((_,i) => {
+    const angle = (i - 2) * Math.PI / 3;
+    return {left: (50 + 46*Math.cos(angle)) + "%", top: (50 + 44*Math.sin(angle)) + "%"};
+  });
+  return <section id="process" className="chapter sequence"><div className="wrap">
     <h2>My <em>process</em></h2>
     <div className="process-body">
       <div>
         <p className="lede">{workflow.summary}</p>
         <div aria-live="polite">
           {workflow.steps.map((step,i)=><div key={step.title} className="step" hidden={i!==0} id={step.name}>
-            <p className="label">{step.model} / {step.name}</p>
+            <p className="label"><Star/>{step.model} / {step.name}</p>
             <h3>{step.title}</h3>
             <p>{step.detail}</p>
+            <ul className="specs">{step.specs.map(spec=><li key={spec}>{spec}</li>)}</ul>
           </div>)}
         </div>
         <div className="controls">
@@ -182,10 +209,17 @@ function Process() {
         </div>
       </div>
       <div className="chart" role="group" aria-label="Choose a step">
-        <svg viewBox="0 0 100 80" aria-hidden="true">
-          <polyline points={coords.map(([x,y]) => x + "," + y*.8).join(" ")} />
+        <div className="agent" aria-hidden="true">
+          {workflow.steps.map((step,i)=><img loading="lazy" key={step.name} hidden={i!==0}
+            alt="" src={`/src/cosmos/art/${step.name}.webp`}/>)}
+          <canvas/>
+        </div>
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46"/>
+          <circle className="route" cx="50" cy="50" r="46" pathLength="6" transform="rotate(-120 50 50)"/>
+          <g className="beacon"><circle cx="96" cy="50" r=".8"/></g>
         </svg>
-        {workflow.steps.map((step,i)=><button key={step.name} style={{left:coords[i][0]+"%",top:coords[i][1]+"%"}}
+        {workflow.steps.map((step,i)=><button key={step.name} style={stations[i]} data-gear={step.gear} data-color={step.accent}
           aria-pressed={i===0} aria-controls={step.name}><Star/><span>{step.title}</span></button>)}
       </div>
     </div>
@@ -216,7 +250,7 @@ export default function Portfolio() {
   return (<>
     <a className="skip" href="#work">Skip to work</a>
     <Header/>
-    <main><Hero/><Work/><About/><Process/><Contact/></main>
+    <main><Hero/><Work/><About/><Stack/><Process/><Contact/></main>
     <canvas id="dust" aria-hidden="true"/>
   </>);
 }

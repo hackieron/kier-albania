@@ -1,3 +1,6 @@
+import { gallery } from "./gallery.js";
+import { flight, transitions } from "./flight.js";
+import { sequence } from "./sequence.js";
 import { gsap } from "gsap";
 import { soundscape, stardust } from "./effects.js";
 
@@ -10,6 +13,7 @@ const motionButton=$("#motion");
 let orbitStarted=false;
 function setMotion(paused) {
   motion.paused=paused;
+  document.documentElement.classList.toggle("moving",!paused);
   document.documentElement.classList.toggle("paused",paused);
   motionButton.title=paused?"Play motion":"Pause motion";
   motionButton.setAttribute("aria-label",motionButton.title);
@@ -50,6 +54,8 @@ let current;
 function track() {
   const section=chapters.findLast(s=>s.getBoundingClientRect().top<=innerHeight*.4);
   header.classList.toggle("scrolled",scrollY>28);
+  const distance=document.documentElement.scrollHeight-innerHeight;
+  header.style.setProperty("--read",distance>0 ? scrollY/distance : 0);
   if (section===current) return;
   current=section;
   for (const a of nav) {
@@ -79,88 +85,91 @@ const entrance=new IntersectionObserver(entries=>{
     reveal($("h2",target));
     if (target.id==="contact") explode($(".nova"));
   });
-},{threshold:.25});
-all(".chapter").forEach(s=>entrance.observe(s));
+},{threshold:0,rootMargin:"0px 0px -20%"});
+all(".chapter:not(#stack)").forEach(s=>entrance.observe(s));
 
-function selector(buttons,update) {
-  let active=0;
-  function choose(index) {
-    active=(index+buttons.length)%buttons.length;
-    buttons.forEach((button,i)=>{
-      button.setAttribute("aria-pressed",i===active);
-      const panel=document.getElementById(button.getAttribute("aria-controls"));
-      panel.hidden=i!==active;
-      if(!panel.hidden) update(panel,i);
-    });
-  }
-  buttons.forEach((button,i)=>button.onclick=()=>choose(i));
-  return delta=>choose(active+delta);
+const animate = (node,frames,ms,easing="cubic-bezier(.17,.73,.22,1)")=>{
+  if (motion.paused) return;
+  node.getAnimations().forEach(a=>a.cancel());
+  node.animate(frames,{duration:ms,easing});
+};
+
+function flyIn(device,direction) {
+  const phone = device.classList.contains("mobile");
+  const yaw = (phone ? 360 : 51)*direction;
+  animate($(".chassis",device),[
+    {transform:`translate3d(${direction*45}%,8%,-220px) rotateY(${yaw}deg) rotateZ(12deg)`},
+    {transform:"none"},
+  ],phone ? 1030 : 780,"cubic-bezier(.27,.56,.18,1)");
+  if (!phone) animate($(".lid",device),[{transform:"rotateX(-80deg)"},{transform:"rotateX(0)"}],900);
 }
-selector(all(".project-list button"),panel=>{
+
+sequence($("#work"),all(".project-list button"),motion,(panel,i,direction)=>{
   reveal(all(".story > *",panel));
-  if(!motion.paused) gsap.fromTo($(".showcase",panel),{x:26,opacity:.15},{x:0,opacity:1,duration:.56});
-  if(matchMedia("(max-width:760px)").matches) $("#work").scrollIntoView();
+  flyIn($(".device",panel),direction);
+},(panel,i,offset,approach,exit)=>{
+  const device=$(".device",panel);
+  const mobile=device.classList.contains("mobile");
+  const stage=$(".stage",panel);
+  stage.style.setProperty("--yaw", (mobile ? -8 + offset*90 : -9 + offset*38) + "deg");
+  stage.style.setProperty("--pitch",(mobile ? -5*offset : 5+offset*8) + "deg");
+  stage.style.setProperty("--roll",(-3 + offset*9)+"deg");
+  stage.style.setProperty("--hinge",(-72*Math.min(1,approach*1.55))+"deg");
+  stage.style.setProperty("--travel",(offset*100 + i*90)+"deg");
+  stage.style.setProperty("--shine",(50+offset*110)+"%");
+  stage.style.setProperty("--lift", (approach-exit)*12+"%");
 });
-const move=selector(all(".chart button"),(panel,i)=>{
-  reveal(all("h3,p",panel));
-  $(".process-body output").textContent=count(i+1)+" / 06";
+
+const chart=$(".chart");
+const stars=all("button",chart);
+const crew=all(".agent img",chart);
+const processBody=$(".process-body");
+let robot;
+function beacon(position) {
+  $(".beacon",chart).setAttribute("transform",`rotate(${position*60-120} 50 50)`);
+  $(".route",chart).style.strokeDasharray = Math.max(0,Math.min(5,position))+" 6";
+}
+function light(i) {
+  processBody.style.setProperty("--accent",stars[i].dataset.color);
+  crew.forEach((image,j)=>image.hidden=j!==i);
+  robot?.choose(i);
+  beacon(i);
+}
+light(0);
+const move=sequence($("#process"),stars,motion,(panel,i,direction)=>{
+  light(i);
+  reveal(all("p",panel));
+  animate($("h3",panel),[
+    {transform:`translateY(${direction*36}px) rotateX(${direction*70}deg)`,opacity:0},
+    {transform:"none"},
+  ],530);
+  animate(crew[i],[{opacity:0,scale:.65},{opacity:1,scale:1}],520);
+  $(".process-body output").textContent=count(i+1)+" / "+count(stars.length);
+},(panel,i,offset)=>{
+  beacon(i+offset);
+  robot?.turn(offset);
 });
 all("[data-move]").forEach(b=>b.onclick=()=>move(Number(b.dataset.move)));
 
-function gallery(project) {
-  const dialog=$("dialog",project);
-  const full=$(".full img",dialog);
-  const shots=all(".screen img",project);
-  const device=$(".device",project);
-  let active=0;
-  function show(n) {
-    active=(n+shots.length)%shots.length;
-    const img=shots[active];
-    shots.forEach(shot=>shot.hidden=shot!==img);
-    const phone=project.id!=="hris" || img.src.includes("-360");
-    device.classList.toggle("mobile",phone);
-    $(".keyboard",device).hidden=phone;
-    all("output",project).forEach(o=>o.textContent=count(active+1)+" / "+count(shots.length));
-    if (dialog.open) {
-      full.src=img.src;
-      full.alt=img.alt;
-    }
-  }
-  show(0);
-  function open(details) {
-    dialog.showModal();
-    show(active);
-    dialog.classList.toggle("overview",details);
-    dialog.scrollTop=0;
-    $(".close",dialog).focus({preventScroll:true});
-  }
-  $(".view",project).onclick=()=>open(true);
-  $(".enlarge",project).onclick=device.onclick=()=>open(false);
-  $(".close",dialog).onclick=()=>dialog.close();
-  all("[data-step]",project).forEach(b=>b.onclick=()=>{
-    show(active+Number(b.dataset.step));
-    reveal(dialog.open?full:shots[active]);
-  });
-  project.addEventListener("keydown",e=>{
-    if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
-      e.preventDefault();
-      show(active+(e.key==="ArrowLeft"?-1:1));
-    }
-  });
-  for(const area of [device,$(".full",dialog)]) {
-    let start;
-    area.addEventListener("touchstart",e=>start=e.touches[0],{passive:true});
-    area.addEventListener("touchend",e=>{
-      if(!start || e.touches.length) return;
-      const dx=e.changedTouches[0].clientX-start.clientX;
-      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)){
-        e.preventDefault();
-        show(active+Math.sign(-dx));
-      }
-    });
-  }
-}
-all(".project").forEach(gallery);
+const nearby=new IntersectionObserver(entries=>{
+  if (!entries.some(entry=>entry.isIntersecting) || motion.paused) return;
+  nearby.disconnect();
+  import("./crew.js")
+    .then(({mountCrew})=>{
+      robot=mountCrew($(".agent canvas"),stars.map(b=>b.dataset),motion);
+      robot?.choose(stars.findIndex(b=>b.getAttribute("aria-pressed")==="true"));
+    })
+    .catch(()=>$(".agent canvas").classList.remove("ready"));
+},{rootMargin:"75% 0px"});
+nearby.observe(chart);
+motion.addEventListener("change",()=>{
+  if (!motion.paused && !robot) nearby.observe(chart);
+});
+
+flight(motion);
+transitions(motion);
+
+all(".project").forEach(project=>gallery(project,motion,animate,flyIn));
 $(".email button").onclick=async()=>{
   const output=$(".email output");
   try {
