@@ -239,7 +239,6 @@
 }
 header:after {content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;transform-origin:left;
   transform:scaleX(var(--read,0));background:linear-gradient(90deg,#6987cc55,var(--lilac));pointer-events:none}
-.stack-link {margin-top:1em;color:var(--lilac)}
 .device:is(:active,:hover) {transform:translateY(var(--lift)) rotateZ(var(--roll)) rotateX(var(--pitch)) rotateY(var(--yaw))}
 @media (max-height:619px) {
   .sequence h2 {font-size:clamp(38px,8vw,56px)}

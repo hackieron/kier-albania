@@ -60,8 +60,8 @@ const ice = `
   }`;
 
 // Each ice particle rotates around the local Y axis at a radius-dependent speed.
-function particles(time) {
-  const count = matchMedia("(max-width: 720px)").matches ? 9500 : 26000;
+export function particles(time,density=1) {
+  const count = density * (matchMedia("(max-width: 720px)").matches ? 9500 : 26000);
   const geometry = new BufferGeometry();
   const data = new Float32Array(count*3);
   for (let i = 0; i < count; i++) {

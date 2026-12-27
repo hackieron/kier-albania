@@ -117,5 +117,5 @@ export function transitions(motion) {
         {y:0,opacity:1,rotateX:0,duration:.62,stagger:.075,ease:"power3.out",clearProps:"opacity,transform"});
     }
   },{rootMargin:"0px 0px -6%"});
-  document.querySelectorAll(".bio dl,.history>div").forEach(el=>observer.observe(el));
+  document.querySelectorAll(".bio dl,.portrait ul").forEach(el=>observer.observe(el));
 }

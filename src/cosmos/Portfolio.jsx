@@ -1,9 +1,9 @@
 import Stack from "./Stack.jsx";
-import { profile, stats, experience, workflow, skillGroups } from "../data.js";
+import { profile, stats, experience, workflow } from "../data.js";
 import { work } from "./projects.js";
 
 const number = n => String(n).padStart(2, "0");
-const links = ["Home", "Work", "About", "Stack", "Process"];
+const links = ["Home", "Work", "About", "Experience", "Stack", "Process"];
 const paths = {
   arrow: "M4 12H20M13 5L20 12L13 19",
   expand: "M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15",
@@ -159,26 +159,61 @@ function Work() {
 }
 
 function About() {
+  const [current] = experience;
+  const orbit = [
+    ["Now", current.role, `at ${current.short}`],
+    ["Base", profile.location, profile.timezone],
+    ["Off the clock", "Building mobile apps", "with React Native and Expo"],
+  ];
   return <section id="about" className="chapter"><div className="wrap">
     <h2>About <em>me</em></h2>
     <div className="bio">
-      <p>I’m Kier, a full stack developer based in the Philippines. At the National Center for Mental Health, I build the software behind leave requests, approvals and payroll.</p>
+      <div>
+        <p>I’m Kier, a full stack developer based in the Philippines. At the National Center for Mental Health, I build the software behind leave requests, approvals and payroll.</p>
+        <a className="pill" href="#experience">Follow my journey <Icon turn={90}/></a>
+      </div>
+      <div className="portrait">
+        <div className="orbits" aria-hidden="true"><i/><i/></div>
+        <div className="figure" aria-hidden="true">
+          <img loading="lazy" src="/src/cosmos/art/traveller.webp" alt=""/>
+          <canvas/>
+        </div>
+        <ul>{orbit.map(([label, value, note]) => <li key={label}>
+          <span className="label"><Star/>{label}</span><strong>{value}</strong><small>{note}</small>
+        </li>)}</ul>
+      </div>
       <dl>{stats.map(s => <div key={s.label}><dt>{s.value}</dt><dd>{s.label}</dd></div>)}</dl>
     </div>
-    <div className="history">
-      <h3>Experience</h3>
-      <div>{experience.map(job => <details key={job.short} name="experience">
-        <summary><span>{job.role}<small>{job.company}</small></span><span>{job.dates}</span></summary>
-        <ul>{job.points.map(point=><li key={point}>{point}</li>)}</ul>
-        <p>{job.tech.join(" · ")}</p>
-      </details>)}</div>
-      <h3>Tools</h3>
-      <div>{skillGroups.map(group => <details key={group.id} name="tools">
-        <summary>{group.title}</summary>
-        <p>{group.items.map(t=>t.name).join(" · ")}</p>
-      </details>)}
-        <a href="#stack" className="link stack-link">Explore my stack <Icon turn={90}/></a>
-      </div>
+  </div></section>;
+}
+
+// Oldest job first, so the wormhole always leads towards the present.
+const journey = experience.toReversed();
+
+function Experience() {
+  return <section id="experience" className="chapter sequence"><div className="wrap">
+    <div className="voyage" aria-hidden="true">
+      {journey.map(({short}, i) => <img loading="lazy" key={short} hidden={i !== 0} alt=""
+        src={`/src/cosmos/art/station-${i+1}.webp`}/>)}
+      <canvas/>
+    </div>
+    <h2>Work <em>experience</em></h2>
+    <div className="log">
+      {journey.map((job, i) => <article className="post" key={job.short} id={job.short.toLowerCase()} hidden={i !== 0}>
+        <p className="label"><Star/>Station {number(i+1)} / {job.short}</p>
+        <h3>{job.role}</h3>
+        <p className="lede">{job.company}<time>{job.dates}</time></p>
+        <ul>{job.points.map(point => <li key={point}>{point}</li>)}</ul>
+        <p className="kit">{job.tech.join(" · ")}</p>
+      </article>)}
+    </div>
+    <div className="transit" aria-hidden="true">
+      {journey.map(({short, company}) => <p key={short}><span className="label"><Star/>Next station</span><strong>{company}</strong></p>)}
+    </div>
+    <div className="route-map" role="group" aria-label="Choose a station">
+      <i aria-hidden="true"/>
+      {journey.map((job, i) => <button key={job.short} data-color={job.accent}
+        aria-pressed={i === 0} aria-controls={job.short.toLowerCase()}><Star/><span>{job.short}<small>{job.dates}</small></span></button>)}
     </div>
   </div></section>;
 }
@@ -250,7 +285,7 @@ export default function Portfolio() {
   return (<>
     <a className="skip" href="#work">Skip to work</a>
     <Header/>
-    <main><Hero/><Work/><About/><Stack/><Process/><Contact/></main>
+    <main><Hero/><Work/><About/><Experience/><Stack/><Process/><Contact/></main>
     <canvas id="dust" aria-hidden="true"/>
   </>);
 }
