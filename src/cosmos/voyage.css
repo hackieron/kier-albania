@@ -28,7 +28,7 @@
 .portrait li:nth-child(3) {max-width:16em;right:0;bottom:4%;padding-left:2.6em}
 .portrait li:nth-child(1):before {right:-3px}
 .portrait li:nth-child(n+2):before {left:-3px}
-.portrait .label {font-size:max(12px,.78em);letter-spacing:.2em;gap:.7em}
+.portrait .label {font-size:max(12px,.78em);gap:.7em}
 .portrait strong {font-weight:500;font-size:1.14em;letter-spacing:-.02em}
 .portrait small {font-size:.92em;color:var(--soft)}
 .bio dl {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:2svh}
@@ -59,8 +59,8 @@ dd {max-width:9.5em;color:var(--soft);font-size:clamp(14px,1.15vw,20px);line-hei
 .log {flex:1;display:grid;align-items:center;padding:1.6svh 0}
 .post {width:min(43%,44em)}
 .moving .post {opacity:var(--clear);transform:translateY(calc((1 - var(--clear))*-26px))}
-.post .label {color:color-mix(in srgb,var(--accent) 72%,white);letter-spacing:.2em}
-.post h3 {font-size:min(4vw,6.6svh);letter-spacing:-.055em;margin:.26em 0 .28em;text-wrap:balance}
+.post .label {color:color-mix(in srgb,var(--accent) 72%,white)}
+.post h3 {font-size:min(4vw,6.6svh);letter-spacing:-.045em;margin:.26em 0 .28em;text-wrap:balance}
 .post .lede {font-size:clamp(16px,min(1.35vw,2.4svh),25px)}
 .post time {display:block;color:color-mix(in srgb,var(--accent) 60%,white);font-size:.86em;margin-top:.15em}
 .post ul {list-style:none;padding:0;margin:1.7svh 0;border-top:1px solid var(--line);padding-top:1.7svh;display:grid;gap:.8svh;
@@ -74,7 +74,7 @@ dd {max-width:9.5em;color:var(--soft);font-size:clamp(14px,1.15vw,20px);line-hei
 .transit .next {display:grid;justify-items:center;gap:.5em}
 .transit .label {color:white;text-shadow:0 0 12px #02040b}
 .transit:before {content:"";position:absolute;inset:-60% 12%;z-index:-1;background:radial-gradient(closest-side,#02040bd9,transparent)}
-.transit strong {font-weight:500;font-size:min(4.6vw,7.6svh);letter-spacing:-.055em;line-height:1;text-wrap:balance;
+.transit strong {font-weight:500;font-size:min(4.6vw,7.6svh);letter-spacing:-.045em;line-height:1;text-wrap:balance;
   text-shadow:0 0 34px #02040b,0 0 12px #02040bb0}
 .route-map {position:relative;display:flex;justify-content:space-between;padding-top:12px}
 .route-map>i {position:absolute;left:21px;right:21px;top:33px;height:1px;background:#ffffff42}
