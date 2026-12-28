@@ -21,7 +21,7 @@ const starVertex = `#version 300 es
     float close=1.-z;
     float light=smoothstep(0.,.22,close)*smoothstep(.02,.14,z);
     float twinkle=.72+.28*sin(time*(.6+trait.y*1.7)+trait.y*80.);
-    gl_PointSize=ratio*(1.1+pow(trait.y,9.)*2.2+close*rate*2.6);
+    gl_PointSize=ratio*(1.1+pow(trait.y,9.)*2.2+close*rate);
     vec3 color=trait.x<.55 ? mix(vec3(.62,.72,1.),vec3(.95,.94,1.),trait.x*1.8)
       : mix(vec3(.88,.76,1.),vec3(1.,.8,.62),(trait.x-.55)*2.2);
     tint=vec4(color,light*twinkle*(.3+.55*trait.y)*(streak>0. ? .5*(1.-float(gl_VertexID%2)) : 1.));
@@ -81,10 +81,10 @@ const dustFragment = `#version 300 es
       cloud+=texture(dust,p*.42*exp2(-t*2.2)+shift).rg*pow(sin(t*3.14159),2.)*.667;
     }
     float gas=smoothstep(.4,.78,cloud.x), lane=smoothstep(.35,.7,cloud.y);
-    vec3 sky=vec3(.008,.016,.043);
-    sky+=mix(vec3(.05,.09,.27),vec3(.21,.09,.33),lane)*gas*.62;
+    vec3 sky=vec3(.02,.02,.031);
+    sky+=mix(vec3(.05,.09,.27),vec3(.21,.09,.33),lane)*gas*.1;
     float r=length(p)/scale;
-    sky+=vec3(.58,.5,.92)*(.4*exp(-r*r*46.)+.13*exp(-r*5.2))*mix(1.,.42,smoothstep(.1,1.4,scale))*(.75+.5*cloud.x);
+    sky+=.22*vec3(.58,.5,.92)*(.4*exp(-r*r*46.)+.13*exp(-r*5.2))*mix(1.,.42,smoothstep(.1,1.4,scale))*(.75+.5*cloud.x);
     // A little noise hides banding in the dark gradients.
     sky+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
     color=vec4(sky,1.);
@@ -137,7 +137,7 @@ export function mountSpace(canvas,motion,covered) {
   const gl=canvas.getContext("webgl2",{alpha:false,antialias:false,depth:false,powerPreference:"low-power"});
   if (!gl) return;
   const small=matchMedia("(max-width: 760px)").matches;
-  const FIELD=small ? 1300 : 3000, CLUSTER=small ? 3600 : 9000;
+  const FIELD=small ? 500 : 1100, CLUSTER=small ? 2400 : 5200;
   const field=fieldStars(FIELD), cluster=clusterStars(CLUSTER), pixels=dustPixels(256);
   let dust, stars, globe, fieldArray, clusterArray;
 
@@ -191,7 +191,7 @@ export function mountSpace(canvas,motion,covered) {
     const {width:w,height:h}=canvas;
     gl.uniform2f(uniforms.aspect,Math.max(1,w/h),Math.max(1,h/w));
     // Look down into the fall: the vanishing point sinks as the speed rises.
-    gl.uniform2f(uniforms.focus,.06-x*.035,-.2-y*.035-Math.max(-.16,Math.min(.16,rush*.8)));
+    gl.uniform2f(uniforms.focus,.06-x*.035,(w<h ? .34 : -.2)-y*.035-Math.max(-.16,Math.min(.16,rush*.8)));
     gl.uniform1f(uniforms.time,time);
     gl.uniform1f(uniforms.travel,fall);
     gl.uniform1f(uniforms.scale,.075*(2.3/.075)**progress);

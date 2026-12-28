@@ -77,19 +77,17 @@ function reveal(nodes) {
   gsap.fromTo(nodes,{y:22,opacity:0},{opacity:1,y:0,duration:.65,stagger:.075,ease:"power3.out",overwrite:true,clearProps:"opacity,transform"});
 }
 if (!motion.paused && scrollY===0 && !location.hash) {
-  reveal(".intro .label,h1 span,h1 em,.intro .lede,.intro .actions");
+  reveal("h1 span,h1 em,.intro > *,.scene");
   gsap.from(".system",{scale:.85,duration:1.65,ease:"power3.out",clearProps:"transform"});
-  explode($(".sun"));
 }
 const entrance=new IntersectionObserver(entries=>{
   entries.forEach(({target,isIntersecting})=>{
     if (!isIntersecting) return;
     entrance.unobserve(target);
     reveal($("h2",target));
-    if (target.id==="contact") explode($(".nova"));
   });
 },{threshold:0,rootMargin:"0px 0px -20%"});
-all(".chapter:not(#stack)").forEach(s=>entrance.observe(s));
+all(".chapter").forEach(s=>entrance.observe(s));
 
 const animate = (node,frames,ms,easing="cubic-bezier(.17,.73,.22,1)")=>{
   if (motion.paused) return;
@@ -118,36 +116,31 @@ sequence($("#work"),all(".project-list button"),motion,(panel,i,direction)=>{
   stage.style.setProperty("--pitch",(mobile ? -5*offset : 5+offset*8) + "deg");
   stage.style.setProperty("--roll",(-3 + offset*9)+"deg");
   stage.style.setProperty("--hinge",(-72*Math.min(1,approach*1.55))+"deg");
-  stage.style.setProperty("--travel",(offset*100 + i*90)+"deg");
   stage.style.setProperty("--shine",(50+offset*110)+"%");
   stage.style.setProperty("--lift", (approach-exit)*12+"%");
 });
 
 const chart=$(".chart");
 const stars=all("button",chart);
-const crew=all(".agent img",chart);
-const processBody=$(".process-body");
+const agent=$(".agent");
+const crew=all("img",agent);
 let robot;
 function beacon(position) {
-  $(".beacon",chart).setAttribute("transform",`rotate(${position*60-120} 50 50)`);
-  $(".route",chart).style.strokeDasharray = Math.max(0,Math.min(5,position))+" 6";
+  $(".beacon",agent).setAttribute("transform",`rotate(${position*60-120} 50 50)`);
+  $(".route",agent).style.strokeDasharray = Math.max(0,Math.min(5,position))+" 6";
 }
 function light(i) {
-  processBody.style.setProperty("--accent",stars[i].dataset.color);
+  agent.style.setProperty("--accent",stars[i].dataset.color);
   crew.forEach((image,j)=>image.hidden=j!==i);
   robot?.choose(i);
   beacon(i);
 }
 light(0);
-const move=sequence($("#process"),stars,motion,(panel,i,direction)=>{
+const move=sequence($("#process"),stars,motion,(panel,i)=>{
   light(i);
   reveal(all("p",panel));
-  animate($("h3",panel),[
-    {transform:`translateY(${direction*36}px) rotateX(${direction*70}deg)`,opacity:0},
-    {transform:"none"},
-  ],530);
   animate(crew[i],[{opacity:0,scale:.65},{opacity:1,scale:1}],520);
-  $(".process-body output").textContent=count(i+1)+" / "+count(stars.length);
+  $("#process output").textContent=count(i+1)+" / "+count(stars.length);
 },(panel,i,offset)=>{
   beacon(i+offset);
   robot?.turn(offset);
@@ -171,7 +164,7 @@ function whenNear(target,mount) {
     nearby.observe(target);
   });
 }
-whenNear(chart,async()=>{
+whenNear(agent,async()=>{
   const {mountCrew}=await import("./crew.js");
   robot=mountCrew($(".agent canvas"),stars.map(b=>b.dataset),motion);
   robot?.choose(stars.findIndex(b=>b.getAttribute("aria-pressed")==="true"));
@@ -212,7 +205,7 @@ sequence(voyage,stations,motion,(panel,i)=>{
   dock(i);
   if (steer && !motion.paused) return;
   voyage.style.setProperty("--progress",i);
-  reveal(all("& > *",panel));
+  reveal([...panel.children]);
 },(panel,i,offset,approach,exit)=>{
   const next=approach || exit ? i+(exit-approach)*.17 : i+offset;
   if (Math.abs(next-destination)>.0005) heading=next>destination ? 1 : 0;
