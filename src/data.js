@@ -43,7 +43,7 @@ export const workflow = {
     },
     {
       title: "Build",
-      detail: "Features across the Laravel API and the Expo app, following each repo's CLAUDE.md.",
+      detail: "Features across the Laravel API and the Expo app, following each repo’s CLAUDE.md.",
       name: "Forge",
       model: "KR-03",
       tag: "Most hired",
@@ -136,9 +136,9 @@ export const stats = [
   { value: "4", label: "side projects shipped or shipping" },
 ];
 
-// Work history, newest first. `short` is the company's short name: the
+// Work history, newest first. `short` is the company’s short name: the
 // Work panel uses it as the branch name in its git log ("ncmh") and as the
-// big lettering on the staff ID badge. `accent` lights the job's space station
+// big lettering on the staff ID badge. `accent` lights the job’s space station
 // and its side of the wormhole. scripts/make-wormhole.py builds one station per
 // job, so a new entry needs a station, a flight leg and a still.
 export const experience = [
@@ -174,7 +174,7 @@ export const experience = [
   },
 ];
 
-// The featured projects. Descriptions are adapted from each repo's
+// The featured projects. Descriptions are adapted from each repo’s
 // CLAUDE.md (and the AGENTS.md and docs it points to). `chapters` group the
 // app screenshots in src/assets/shots/<id>/ (made by scripts/make-shots.py):
 // each shot is [file name without .webp, caption].
@@ -189,10 +189,10 @@ export const projects = [
     description:
       "A mobile personal-inventory app. You record the things you own with photos, categories and locations, keep a change history for every item, and lend eligible items to your contacts through a request-and-approval borrowing flow.",
     highlights: [
-      "Items as photo cards, a list or pins on a map, with photos kept private behind an authenticated route",
-      "Contacts with friend requests; accepting one links both people in a single transaction",
-      "Borrow what your contacts lend: request it with a return date, and the owner approves or rejects",
-      "Every edit is saved as a readable change history",
+      "Items as photo cards, a list or pins on a map, with photos kept private behind an authenticated route.",
+      "Contacts with friend requests; accepting one links both people in a single transaction.",
+      "Borrow what your contacts lend: request it with a return date, and the owner approves or rejects.",
+      "Every edit is saved as a readable change history.",
     ],
     tech: ["React Native", "Expo", "TypeScript", "Laravel", "Sanctum", "MapLibre", "REST API", "Claude Code"],
     chapters: [
@@ -229,10 +229,10 @@ export const projects = [
     description:
       "A date and outing planner for the Philippines. Plan solo, with your partner or with your circles (groups of up to 10), browse real spots on a map and co-plan with AI. The result is a shared, scheduled, mapped itinerary with a checklist.",
     highlights: [
-      "About 67k real places from OpenStreetMap in PostGIS, with ₱ price estimates from baselines and people's reports",
-      "An AI planner that picks and orders stops from scored real places: Gemini, then Groq, then a rule-based fallback",
-      "Plans sync live over WebSockets, with routes on real streets and one-tap fixes for tight timing or a blown budget",
-      "Free to run end to end: OpenFreeMap tiles, self-hosted routing, free AI tiers and no-card hosting",
+      "About 67k real places from OpenStreetMap in PostGIS, with ₱ price estimates from baselines and people’s reports.",
+      "An AI planner that picks and orders stops from scored real places: Gemini, then Groq, then a rule-based fallback.",
+      "Plans sync live over WebSockets, with routes on real streets and one-tap fixes for tight timing or a blown budget.",
+      "Free to run end to end: OpenFreeMap tiles, self-hosted routing, free AI tiers and no-card hosting.",
     ],
     tech: [
       "React Native",
@@ -285,7 +285,7 @@ export const projects = [
         title: "Plans",
         shots: [
           ["22-new-plan", "Start a new date plan"],
-          ["23-new-plan-more", "Who's going, budget and getting around"],
+          ["23-new-plan-more", "Who’s going, budget and getting around"],
           ["18-plan-schedule", "The schedule, with a budget check"],
           ["19-plan-stops", "Stops, times and travel"],
           ["20-plan-route", "The route on real streets"],
@@ -296,7 +296,7 @@ export const projects = [
         title: "AI planner",
         shots: [
           ["15-plan-empty", "Ask the AI to plan it"],
-          ["16-ai-planner", "Pick who's going"],
+          ["16-ai-planner", "Pick who’s going"],
           ["17-ai-planner-options", "Area, vibe, setting and stops"],
           ["26-ai-planning", "The AI at work"],
           ["27-ai-result", "The plan it made"],
@@ -318,7 +318,7 @@ export const projects = [
 
 // Where a skill shows up in the work history and projects above, for the
 // readout under the skill keys. A tech entry matches when it contains the
-// skill's name as a whole word ("PHP" matches "PHP CodeIgniter").
+// skill’s name as a whole word ("PHP" matches "PHP CodeIgniter").
 export function skillUsage(name) {
   const word = new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
   const uses = (tech) => tech.some((t) => word.test(t));

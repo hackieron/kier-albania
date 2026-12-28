@@ -98,7 +98,7 @@ export function transitions(motion) {
     system.style.translate=zoom*9+"% "+zoom*28+"%";
     intro.style.opacity=Math.max(0,1-zoom*1.65);
     const line=bio.getBoundingClientRect();
-    const amount=motion.paused ? 1 : (.89*innerHeight-line.top)/(.3*innerHeight+line.height);
+    const amount=motion.paused ? 1 : (.89*innerHeight-line.top)/(.12*innerHeight+line.height);
     const next=Math.min(words.length,Math.max(0,Math.ceil(amount*words.length)));
     if (next!==lit) {
       words.forEach((word,i)=>word.classList.toggle("lit",i<next));

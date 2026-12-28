@@ -204,7 +204,7 @@ function Experience() {
         <h3>{job.role}</h3>
         <p className="lede">{job.company}<time>{job.dates}</time></p>
         <ul>{job.points.map(point => <li key={point}>{point}</li>)}</ul>
-        <p className="kit">{job.tech.join(" · ")}</p>
+        <p className="kit">{job.tech.map(t => t.replaceAll(" ", "\u00a0")).join("\u00a0· ")}</p>
       </article>)}
     </div>
     <div className="transit" aria-hidden="true">

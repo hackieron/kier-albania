@@ -20,15 +20,15 @@
   background:white;box-shadow:0 0 8px 3px var(--lilac),0 0 26px 8px #a77dff}
 @keyframes revolve {to{rotate:360deg}}
 .portrait ul {list-style:none;padding:0;position:absolute;inset:0;margin:0}
-.portrait li {position:absolute;display:grid;gap:.16em;padding-top:.8em;width:max-content;max-width:13em;
+.portrait li {position:absolute;display:grid;gap:.16em;padding-top:.8em;width:max-content;max-width:13em;text-wrap:balance;
   border-top:1px solid #d9c6ff8c;font-size:clamp(14px,min(1.15vw,2.1svh),20px);text-shadow:0 1px 8px #02040b}
 .portrait li:before {content:"";position:absolute;top:-4px;width:7px;aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 10px 3px var(--lilac)}
 .portrait li:nth-child(1) {left:0;top:9%;padding-right:3.4em}
 .portrait li:nth-child(2) {right:0;top:2%;padding-left:3.4em}
-.portrait li:nth-child(3) {right:0;bottom:4%;padding-left:2.6em}
+.portrait li:nth-child(3) {max-width:16em;right:0;bottom:4%;padding-left:2.6em}
 .portrait li:nth-child(1):before {right:-3px}
 .portrait li:nth-child(n+2):before {left:-3px}
-.portrait .label {font-size:.78em;letter-spacing:.2em;gap:.7em}
+.portrait .label {font-size:max(12px,.78em);letter-spacing:.2em;gap:.7em}
 .portrait strong {font-weight:500;font-size:1.14em;letter-spacing:-.02em}
 .portrait small {font-size:.92em;color:var(--soft)}
 .bio dl {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:2svh}
@@ -59,7 +59,7 @@ dd {max-width:9.5em;color:var(--soft);font-size:clamp(14px,1.15vw,20px);line-hei
 .log {flex:1;display:grid;align-items:center;padding:1.6svh 0}
 .post {width:min(43%,44em)}
 .moving .post {opacity:var(--clear);transform:translateY(calc((1 - var(--clear))*-26px))}
-.post .label {color:color-mix(in srgb,var(--accent) 72%,white);font:500 clamp(12px,1.05vw,19px) monospace;letter-spacing:.14em}
+.post .label {color:color-mix(in srgb,var(--accent) 72%,white);letter-spacing:.2em}
 .post h3 {font-size:min(4vw,6.6svh);letter-spacing:-.055em;margin:.26em 0 .28em;text-wrap:balance}
 .post .lede {font-size:clamp(16px,min(1.35vw,2.4svh),25px)}
 .post time {display:block;color:color-mix(in srgb,var(--accent) 60%,white);font-size:.86em;margin-top:.15em}
@@ -92,12 +92,13 @@ dd {max-width:9.5em;color:var(--soft);font-size:clamp(14px,1.15vw,20px);line-hei
 .route-map button[aria-pressed=true] .star {border-color:var(--accent);box-shadow:0 0 26px -2px var(--accent)}
 
 @media (min-width:761px) and (max-aspect-ratio:1/1) {
-  .bio {grid-template-columns:1fr;row-gap:5svh;padding-top:4svh}
+  #about>.wrap {padding-top:calc(var(--bar) + 1.5svh)}
+  .bio {grid-template-columns:1fr;row-gap:3svh;padding-top:3svh}
   .portrait {height:44svh}
 }
 @media (max-width:760px),(max-aspect-ratio:1/1) {
-  .voyage:after {width:100%;background:linear-gradient(transparent 24%,#02040bd9 44%,#02040bf2)}
-  .voyage img {object-position:70% 50%}
+  .voyage:after {width:100%;background:linear-gradient(#02040bd9 calc(var(--bar) + 5svh),transparent calc(var(--bar) + 13svh),transparent 28%,#02040bd9 46%,#02040bf2)}
+  .voyage img {height:50svh;object-position:73% 50%}
   .log {align-items:end}
   .post {width:100%}
 }
@@ -109,16 +110,15 @@ dd {max-width:9.5em;color:var(--soft);font-size:clamp(14px,1.15vw,20px);line-hei
   .figure {position:relative;inset:0;height:min(96vw,46svh)}
   .orbits {bottom:auto;height:min(96vw,46svh)}
   .portrait ul {position:static;display:grid;gap:18px;margin-top:20px}
-  .portrait li {position:relative;inset:auto!important;width:100%;max-width:none;padding:14px 0 0!important;font-size:15px;
+  .portrait li {position:relative;inset:auto!important;width:100%;max-width:none!important;padding:14px 0 0!important;font-size:15px;
     grid-template-columns:9.4em 1fr;align-items:baseline}
   .portrait li:before {left:-3px;right:auto!important}
-  .portrait .label {font-size:11px;letter-spacing:.13em;grid-row:1/3}
+  .portrait .label {font-size:12px;letter-spacing:.1em;grid-row:1/3}
   .bio dl {margin-top:0}
   .bio dl>div {display:block;padding-block:20px 0}
   .bio dl>div+div {padding-left:14px}
   dd {font-size:13px;margin-top:8px;padding-right:8px}
   #experience>.wrap {padding-block:calc(var(--bar) + 1svh) 1.2svh}
-  .post .label {font-size:11px}
   .post h3 {font-size:min(8vw,3.9svh);margin:.22em 0}
   .post .lede {font-size:15px;line-height:1.3}
   .post ul {font-size:13.5px;line-height:1.32;margin:1.1svh 0;padding-top:1.1svh;gap:.6svh}
@@ -127,7 +127,7 @@ dd {max-width:9.5em;color:var(--soft);font-size:clamp(14px,1.15vw,20px);line-hei
 .transit strong {font-size:8.6vw}
   .route-map {padding-top:4px}
   .route-map>i {top:26px;left:17px;right:17px}
-  .route-map small {display:block;margin:0;white-space:nowrap;font-size:11px}
+  .route-map small {display:block;margin:0;white-space:nowrap;font-size:12px;letter-spacing:-.02em}
   .route-map .star {width:34px;height:34px;padding:9px}
   .route-map span {padding:0 .35em}
   .route-map button {gap:.3em;font-size:14px;line-height:1.25}
