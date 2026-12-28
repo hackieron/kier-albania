@@ -19,7 +19,7 @@ export const profile = {
 // (src/components/AgentBot.jsx) and three specs.
 export const workflow = {
   summary:
-    "I work with Claude Code agents through the whole development process, from planning to deployment, documentation included. They speed up the work; I set the direction, review every change and own what ships.",
+    "I work with Claude Code agents from planning to deployment. I set the direction, review every change and own what ships.",
   steps: [
     {
       title: "Plan",
@@ -149,12 +149,9 @@ export const experience = [
     accent: "#d9b0ff",
     dates: "Aug 2024 – present",
     points: [
-      "Developed and maintained a full-stack HRIS using Laravel.",
-      "Built leave filing and approval, payroll processing and user management modules with role-based access control.",
-      "Developed RESTful APIs and integrated responsive frontend components.",
-      "Designed and optimized MySQL databases, queries and relationships.",
-      "Worked with stakeholders to ship features, resolve issues and improve the system.",
-      "Managed source code with Git, including branching and conflict resolution.",
+      "Built and maintain a full-stack HRIS in Laravel: leave, approvals, payroll and role-based access.",
+      "Developed RESTful APIs, responsive frontend components and optimized MySQL databases.",
+      "Work with stakeholders to ship features and resolve issues.",
     ],
     tech: ["Laravel", "PHP", "React", "MySQL", "Docker", "REST API", "Git"],
   },
@@ -165,10 +162,9 @@ export const experience = [
     accent: "#7fc4ff",
     dates: "Mar 2024 – Jun 2024",
     points: [
-      "Developed and maintained RESTful backend APIs in PHP for web application features and business processes.",
-      "Wrote and ran PHPUnit test cases to validate API behaviour against business requirements.",
-      "Implemented API endpoints from client functional specifications and acceptance scenarios.",
-      "Debugged, optimized and maintained backend services to improve performance.",
+      "Built RESTful APIs in PHP from client specifications and acceptance scenarios.",
+      "Wrote PHPUnit tests to validate API behaviour against business requirements.",
+      "Debugged and optimized backend services.",
     ],
     tech: ["PHP CodeIgniter", "Codeception", "Postman / Insomnia", "MySQL", "REST API", "Git"],
   },

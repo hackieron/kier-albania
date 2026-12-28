@@ -29,9 +29,9 @@ const hris = {
 };
 
 export const work = [
-  { ...hris, summary: "A human resources system for employees, managers and applicants. From a first application to a monthly payslip." },
-  { ...projects.find(p => p.id === "datemate"), summary: "Plan a day out in the Philippines with a partner or a group. Pick real places, compare costs and share a route as plans change." },
-  { ...projects.find(p => p.id === "inventory"), summary: "Photograph what you own, pin it on a map and lend it to a friend. Keep a record of every change and when each item is due back." },
+  { ...hris, summary: "A human resources system, from a first job application to a monthly payslip." },
+  { ...projects.find(p => p.id === "datemate"), summary: "Plan a day out in the Philippines with real places, costs and a shared route." },
+  { ...projects.find(p => p.id === "inventory"), summary: "Photograph what you own, pin it on a map and lend it to a friend." },
 ].map(project => ({
   ...project,
   shots: project.chapters.flatMap(group => group.shots.map(([name, caption]) => ({

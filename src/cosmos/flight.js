@@ -64,25 +64,22 @@ export function flight(motion) {
   sequence(stack,buttons,motion,(panel,i,direction)=>{
     if (motion.paused) return;
     const from={scale:.3,opacity:0,rotationX:direction*85,yPercent:direction*70};
-    const chars=panel.querySelectorAll("h2 span");
-    gsap.fromTo(chars, {...from,textShadow:"0 0.08em #ad91fc,0 0.16em #4e64c999,0 0.24em #325bc14d"},
-      {yPercent:0,rotationX:0,opacity:1,scale:1,textShadow:"0 0 transparent,0 0 transparent,0 0 transparent",
+    const chars=panel.querySelectorAll(".word span");
+    gsap.fromTo(chars, {...from,},
+      {yPercent:0,rotationX:0,opacity:1,scale:1,
         ease:"power3.out",duration:.75,stagger:.034,overwrite:true,clearProps:"all"});
-    gsap.fromTo(panel.querySelectorAll("li"),{opacity:0,scale:.1,rotationY:130*direction},
-      {opacity:1,scale:1,rotationY:0,ease:"back.out(1.6)",duration:.75,stagger:.046,overwrite:true,clearProps:"transform,opacity"});
+    gsap.fromTo(panel.querySelectorAll(".story > p,li"),{opacity:0,y:14},
+      {opacity:1,y:0,ease:"power3.out",duration:.5,stagger:.03,overwrite:true,clearProps:"transform,opacity"});
   },(panel,i,offset,approach,exit)=>{
     const progress=i+offset;
     steer(progress*.84);
-    stack.style.setProperty("--angle",progress*140+"deg");
-    stack.style.setProperty("--zoom",1+offset*.24-approach*.64+exit*1.1);
-    panel.style.setProperty("--parallax",offset*55+"px");
+    stack.style.setProperty("--zoom",1+offset*.24-approach*.4+exit*.5);
   });
 }
 
 // A closer pass over the planet and a word-by-word light sweep in the bio.
 export function transitions(motion) {
   const home=document.querySelector("#home");
-  const intro=document.querySelector(".intro");
   const system=document.querySelector(".system");
   const bio=document.querySelector(".bio p");
   const words=bio.innerText.split(" ").map(word=>{
@@ -94,9 +91,8 @@ export function transitions(motion) {
   let lit=0;
   function scrub() {
     const zoom=motion.paused ? 0 : Math.min(1,scrollY/home.offsetHeight);
-    system.style.scale=1+zoom*.52;
-    system.style.translate=zoom*9+"% "+zoom*28+"%";
-    intro.style.opacity=Math.max(0,1-zoom*1.65);
+    system.style.scale=1+zoom*.35;
+    system.style.translate="0 "+zoom*24+"%";
     const line=bio.getBoundingClientRect();
     const amount=motion.paused ? 1 : (.89*innerHeight-line.top)/(.12*innerHeight+line.height);
     const next=Math.min(words.length,Math.max(0,Math.ceil(amount*words.length)));
@@ -117,5 +113,5 @@ export function transitions(motion) {
         {y:0,opacity:1,rotateX:0,duration:.62,stagger:.075,ease:"power3.out",clearProps:"opacity,transform"});
     }
   },{rootMargin:"0px 0px -6%"});
-  document.querySelectorAll(".bio dl,.portrait ul").forEach(el=>observer.observe(el));
+  document.querySelectorAll(".bio dl,.facts").forEach(el=>observer.observe(el));
 }
